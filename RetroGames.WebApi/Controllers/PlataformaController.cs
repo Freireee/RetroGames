@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services.Interfaces;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.ApiModels.Plataforma;
 using RetroGames.WebApi.Mappers;
 
@@ -17,6 +19,7 @@ public class PlataformaController(IPlataformaService plataformaService) : Contro
 {
     /// <summary>GET /api/Plataforma: todas as plataformas, ordenadas por nome.</summary>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<List<ListarPlataformaResponseApiModel>>>> Listar()
     {
         var plataformas = await plataformaService.ListarAsync();
@@ -25,6 +28,7 @@ public class PlataformaController(IPlataformaService plataformaService) : Contro
 
     /// <summary>GET /api/Plataforma/5: uma plataforma. Se não existir, 404 com responseCode 100.</summary>
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>> ListarPorId(int id)
     {
         var plataforma = await plataformaService.BuscarPorIdAsync(id);
@@ -36,6 +40,7 @@ public class PlataformaController(IPlataformaService plataformaService) : Contro
     /// em data e o cabeçalho Location apontando para /api/Plataforma/{id}.
     /// </summary>
     [HttpPost]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>> Inserir(
         InserirPlataformaRequestApiModel request)
     {
@@ -46,6 +51,7 @@ public class PlataformaController(IPlataformaService plataformaService) : Contro
 
     /// <summary>PUT /api/Plataforma/5: altera a plataforma e responde 200 com o registro alterado.</summary>
     [HttpPut("{id:int}")]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPlataformaResponseApiModel>>> Alterar(
         int id, AlterarPlataformaRequestApiModel request)
     {
@@ -55,6 +61,7 @@ public class PlataformaController(IPlataformaService plataformaService) : Contro
 
     /// <summary>DELETE /api/Plataforma/5: exclui a plataforma. Responde 200 com o envelope (a API não usa 204).</summary>
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel>> Excluir(int id)
     {
         await plataformaService.ExcluirAsync(id);

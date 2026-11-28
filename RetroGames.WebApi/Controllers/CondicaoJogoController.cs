@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services.Interfaces;
 using RetroGames.WebApi.ApiModels;
@@ -16,6 +17,7 @@ public class CondicaoJogoController(ICondicaoJogoService condicaoJogoService) : 
 {
     /// <summary>GET /api/CondicaoJogo: todas as condições (Novo, Usado, Recondicionado).</summary>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<List<ListarCondicaoJogoResponseApiModel>>>> Listar()
     {
         var condicoes = await condicaoJogoService.ListarAsync();

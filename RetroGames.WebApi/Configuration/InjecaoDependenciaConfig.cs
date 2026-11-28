@@ -5,6 +5,7 @@ using RetroGames.Repository.Interfaces;
 using RetroGames.Repository.Repositories;
 using RetroGames.Services.Interfaces;
 using RetroGames.Services.Services;
+using RetroGames.WebApi.Services;
 
 namespace RetroGames.WebApi.Configuration;
 
@@ -43,6 +44,10 @@ public static class InjecaoDependenciaConfig
         services.AddScoped<IGeneroService, GeneroService>();
         services.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
         services.AddScoped<IAutenticacaoService, AutenticacaoService>();
+
+        // Quem está logado: a WebApi lê o cookie e entrega ao Service só a interface.
+        services.AddHttpContextAccessor();
+        services.AddScoped<IUsuarioAtualService, UsuarioAtualService>();
 
         // O PasswordHasher não guarda estado: uma instância serve à aplicação inteira.
         services.AddSingleton<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();

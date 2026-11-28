@@ -36,6 +36,7 @@ builder.Services.AddControllers(opcoes => opcoes.Filters.Add<FluentValidationFil
     });
 builder.Services.AddValidatorsFromAssemblyContaining<Program>(); // registra todo AbstractValidator do projeto
 builder.Services.AddAutenticacao();
+builder.Services.AddAutorizacao();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
@@ -62,7 +63,7 @@ app.UseExceptionHandler(); // primeira etapa: pega a exceção de qualquer etapa
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi(); // descrição da API em /openapi/v1.json
+    app.MapOpenApi().AllowAnonymous(); // descrição da API em /openapi/v1.json, liberada sem login
     app.UseSwaggerUI(opcoes => opcoes.SwaggerEndpoint("/openapi/v1.json", "RetroGames API")); // página /swagger
 }
 

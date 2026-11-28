@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services.Interfaces;
 using RetroGames.WebApi.ApiModels;
+using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.ApiModels.Jogo;
 using RetroGames.WebApi.Mappers;
 
@@ -16,6 +18,7 @@ public class JogoController(IJogoService jogoService) : ControllerBase
     /// uma página do catálogo, só com jogos ativos.
     /// </summary>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<PaginaResponseApiModel<ListarJogoResponseApiModel>>>> Listar(
         [FromQuery] ListarJogoRequestApiModel request)
     {
@@ -26,6 +29,7 @@ public class JogoController(IJogoService jogoService) : ControllerBase
 
     /// <summary>GET /api/Jogo/5: o detalhe do jogo. Se não existir, 404 com responseCode 103.</summary>
     [HttpGet("{id:int}")]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> ListarPorId(int id)
     {
         var detalhe = await jogoService.BuscarPorIdAsync(id);
@@ -37,6 +41,7 @@ public class JogoController(IJogoService jogoService) : ControllerBase
     /// Responde 201 Created, com o detalhe do jogo e o cabeçalho Location.
     /// </summary>
     [HttpPost]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Inserir(
         InserirJogoRequestApiModel request)
     {
@@ -47,6 +52,7 @@ public class JogoController(IJogoService jogoService) : ControllerBase
 
     /// <summary>PUT /api/Jogo/5: altera o jogo, troca os gêneros e responde 200 com o detalhe alterado.</summary>
     [HttpPut("{id:int}")]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel<ListarPorIdJogoResponseApiModel>>> Alterar(
         int id, AlterarJogoRequestApiModel request)
     {
@@ -59,6 +65,7 @@ public class JogoController(IJogoService jogoService) : ControllerBase
     /// Responde 200 com o envelope.
     /// </summary>
     [HttpDelete("{id:int}")]
+    [Authorize(Policy = Politicas.Administrador)]
     public async Task<ActionResult<RetroGamesResponseApiModel>> Excluir(int id)
     {
         await jogoService.DesativarAsync(id);

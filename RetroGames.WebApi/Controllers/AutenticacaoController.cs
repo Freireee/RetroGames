@@ -20,6 +20,7 @@ public class AutenticacaoController(IAutenticacaoService autenticacaoService) : 
     /// responde 200 com o usuário. Errado: 401 com o código 6.
     /// </summary>
     [HttpPost("login")]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>> Login(
         LoginRequestApiModel request)
     {
@@ -37,8 +38,7 @@ public class AutenticacaoController(IAutenticacaoService autenticacaoService) : 
     }
 
     /// <summary>POST /api/Autenticacao/logout: apaga o cookie e encerra a sessão.</summary>
-    [HttpPost("logout")]
-    [Authorize]
+    [HttpPost("logout")] // usuário logado: vale a política padrão
     public async Task<ActionResult<RetroGamesResponseApiModel>> Logout()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
@@ -46,8 +46,7 @@ public class AutenticacaoController(IAutenticacaoService autenticacaoService) : 
     }
 
     /// <summary>GET /api/Autenticacao/eu: o usuário logado, lido das claims do cookie.</summary>
-    [HttpGet("eu")]
-    [Authorize]
+    [HttpGet("eu")] // usuário logado: vale a política padrão
     public ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>> Eu()
     {
         return Ok(new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>(ParaResponse(User)));

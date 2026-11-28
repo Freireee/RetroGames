@@ -13,7 +13,7 @@ namespace RetroGames.Services.Services;
 /// separado (jogos, plataformas, condições, gêneros e vínculos) e grava o jogo e os seus
 /// gêneros numa transação: ou tudo é gravado, ou nada.
 /// </summary>
-public class JogoService(IRepositorySet repositorio) : IJogoService
+public class JogoService(IRepositorySet repositorio, IUsuarioAtualService usuarioAtual) : IJogoService
 {
     public async Task<ResultadoPaginado<JogoDetalheServiceModel>> ListarAsync(JogoFiltro filtro, int? idGenero = null)
     {
@@ -28,6 +28,9 @@ public class JogoService(IRepositorySet repositorio) : IJogoService
                 .ToList();                                      // executa e devolve List<int>
         }
 
+        // RN04: inativos só aparecem para o administrador. Para os demais, o pedido é ignorado.
+        filtro.IncluirInativos = filtro.IncluirInativos && usuarioAtual.EhAdministrador;
+
         var pagina = await repositorio.Jogo.ListarAsync(filtro);
 
         return new ResultadoPaginado<JogoDetalheServiceModel>
@@ -41,6 +44,12 @@ public class JogoService(IRepositorySet repositorio) : IJogoService
     {
         var jogo = await repositorio.Jogo.BuscarPorIdAsync(id)
             ?? throw new BusinessRuleException(BusinessErrors.JOGO_NAO_ENCONTRADO);
+
+        // RN04: para quem não é administrador, jogo inativo é como se não existisse.
+        if (!jogo.Ativo && !usuarioAtual.EhAdministrador)
+        {
+            throw new BusinessRuleException(BusinessErrors.JOGO_NAO_ENCONTRADO);
+        }
 
         var detalhes = await MontarDetalhesAsync([jogo]);
         return detalhes[0];

@@ -15,6 +15,9 @@ public class ListarJogoRequestApiModel
     /// <summary>Só os jogos deste gênero.</summary>
     public int? IdGenero { get; set; }
 
+    /// <summary>Inclui os jogos inativos. Só vale para o administrador (RN04).</summary>
+    public bool IncluirInativos { get; set; }
+
     /// <summary>Página desejada, começando em 1.</summary>
     public int Pagina { get; set; } = 1;
 

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RetroGames.Services.Interfaces;
 using RetroGames.WebApi.ApiModels;
@@ -13,6 +14,7 @@ public class GeneroController(IGeneroService generoService) : ControllerBase
 {
     /// <summary>GET /api/Genero: todos os gêneros.</summary>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<RetroGamesResponseApiModel<List<ListarGeneroResponseApiModel>>>> Listar()
     {
         var generos = await generoService.ListarAsync();

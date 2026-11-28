@@ -20,6 +20,7 @@ public static class JogoMapper
     {
         Nome = request.Busca,
         IdPlataforma = request.IdPlataforma,
+        IncluirInativos = request.IncluirInativos,
         Pagina = request.Pagina,
         ItensPorPagina = request.TamanhoPagina,
     };
