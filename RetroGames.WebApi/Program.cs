@@ -1,5 +1,6 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Mvc;
+using RetroGames.Services.Interfaces;
 using RetroGames.WebApi.ActionFilters;
 using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Configuration;
@@ -40,6 +41,21 @@ builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
+// Administrador inicial: e-mail e senha vêm do .env (AdminInicial__Email e AdminInicial__Senha).
+// Se ainda não existe nenhum administrador, ele é criado agora, com a senha em hash.
+var emailAdmin = builder.Configuration["AdminInicial:Email"];
+var senhaAdmin = builder.Configuration["AdminInicial:Senha"];
+if (string.IsNullOrWhiteSpace(emailAdmin) || string.IsNullOrWhiteSpace(senhaAdmin))
+{
+    throw new InvalidOperationException(
+        "Administrador inicial não configurado. Acrescente AdminInicial__Email e AdminInicial__Senha ao .env.");
+}
+using (var escopo = app.Services.CreateScope())
+{
+    var autenticacaoService = escopo.ServiceProvider.GetRequiredService<IAutenticacaoService>();
+    await autenticacaoService.GarantirAdministradorInicialAsync(emailAdmin, senhaAdmin);
+}
+
 // 2. Pipeline HTTP: a requisição passa por cada etapa, na ordem em que aparecem.
 app.UseExceptionHandler(); // primeira etapa: pega a exceção de qualquer etapa seguinte
 
@@ -51,4 +67,4 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers(); // entrega a requisição ao controller da rota
 
-app.Run();
+await app.RunAsync();

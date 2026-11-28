@@ -4,7 +4,7 @@ using RetroGames.Repository.Interfaces;
 namespace RetroGames.Repository.Repositories;
 
 /// <summary>
-/// Reúne os cinco repositórios num só objeto, todos com a mesma <see cref="RepositoryConfig"/>.
+/// Reúne os repositórios num só objeto, todos com a mesma <see cref="RepositoryConfig"/>.
 /// Tabela nova no sistema: cria-se o Repository dela e o conjunto ganha uma propriedade.
 /// </summary>
 public class RepositorySet(RepositoryConfig config) : IRepositorySet
@@ -18,4 +18,6 @@ public class RepositorySet(RepositoryConfig config) : IRepositorySet
     public IGeneroRepository Genero { get; } = new GeneroRepository(config);
 
     public ICondicaoJogoRepository CondicaoJogo { get; } = new CondicaoJogoRepository(config);
+
+    public IUsuarioRepository Usuario { get; } = new UsuarioRepository(config);
 }
