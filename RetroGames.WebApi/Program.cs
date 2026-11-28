@@ -35,6 +35,7 @@ builder.Services.AddControllers(opcoes => opcoes.Filters.Add<FluentValidationFil
             ResponseCodes.MODEL_STATE_INVALIDO.Code, ResponseCodes.MODEL_STATE_INVALIDO.DefaultMessage));
     });
 builder.Services.AddValidatorsFromAssemblyContaining<Program>(); // registra todo AbstractValidator do projeto
+builder.Services.AddAutenticacao();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
@@ -64,6 +65,9 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi(); // descrição da API em /openapi/v1.json
     app.UseSwaggerUI(opcoes => opcoes.SwaggerEndpoint("/openapi/v1.json", "RetroGames API")); // página /swagger
 }
+
+app.UseAuthentication(); // lê o cookie: quem é você?
+app.UseAuthorization();  // aplica [Authorize]: você pode?
 
 app.MapControllers(); // entrega a requisição ao controller da rota
 

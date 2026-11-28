@@ -21,4 +21,16 @@ public static class ResponseCodes
     /// <summary>Erro de formato: validator recusou, JSON malformado ou valor que não converte.</summary>
     public static readonly (int Code, string DefaultMessage) MODEL_STATE_INVALIDO =
         (3, "Há um erro com o modelo enviado.");
+
+    /// <summary>Rota exige login e não há sessão (401).</summary>
+    public static readonly (int Code, string DefaultMessage) NAO_AUTENTICADO =
+        (4, "Faça login para continuar.");
+
+    /// <summary>Usuário logado sem o perfil exigido (403).</summary>
+    public static readonly (int Code, string DefaultMessage) ACESSO_NEGADO =
+        (5, "Você não tem permissão para esta operação.");
+
+    /// <summary>Login com e-mail ou senha errados, ou usuário inativo (401).</summary>
+    public static readonly (int Code, string DefaultMessage) CREDENCIAIS_INVALIDAS =
+        (6, "E-mail ou senha inválidos.");
 }
