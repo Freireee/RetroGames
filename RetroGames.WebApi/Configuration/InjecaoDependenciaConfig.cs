@@ -1,0 +1,45 @@
+using RetroGames.Repository.Base;
+using RetroGames.Repository.Interfaces;
+using RetroGames.Repository.Repositories;
+using RetroGames.Services.Interfaces;
+using RetroGames.Services.Services;
+
+namespace RetroGames.WebApi.Configuration;
+
+/// <summary>
+/// Registro das dependências no contêiner do ASP.NET Core: "quem pedir esta interface
+/// recebe esta classe". Nenhuma classe cria as próprias dependências com new; ela pede no
+/// construtor, pela interface, e o contêiner entrega.
+/// </summary>
+public static class InjecaoDependenciaConfig
+{
+    /// <summary>
+    /// Registra a configuração do banco e os repositórios.
+    /// RepositoryConfig é singleton: uma instância só, que apenas guarda a connection string.
+    /// Repositórios e RepositorySet são scoped: uma instância por requisição HTTP.
+    /// </summary>
+    public static IServiceCollection AddRepositorios(this IServiceCollection services, string connectionString)
+    {
+        services.AddSingleton(new RepositoryConfig { ConnectionString = connectionString });
+
+        services.AddScoped<IPlataformaRepository, PlataformaRepository>();
+        services.AddScoped<IJogoRepository, JogoRepository>();
+        services.AddScoped<IJogoGeneroRepository, JogoGeneroRepository>();
+        services.AddScoped<IGeneroRepository, GeneroRepository>();
+        services.AddScoped<ICondicaoJogoRepository, CondicaoJogoRepository>();
+        services.AddScoped<IRepositorySet, RepositorySet>();
+
+        return services;
+    }
+
+    /// <summary>Registra cada Service com a sua interface, um por requisição (scoped).</summary>
+    public static IServiceCollection AddServicosDeNegocio(this IServiceCollection services)
+    {
+        services.AddScoped<IPlataformaService, PlataformaService>();
+        services.AddScoped<IJogoService, JogoService>();
+        services.AddScoped<IGeneroService, GeneroService>();
+        services.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
+
+        return services;
+    }
+}
