@@ -16,4 +16,21 @@ public static class PlataformaMapper
 
     public static List<ListarPlataformaResponseApiModel> ParaResponse(this IEnumerable<Plataforma> plataformas) =>
         plataformas.Select(plataforma => plataforma.ParaResponse()).ToList();
+
+    /// <summary>Converte o corpo do POST na entidade. O id fica 0: quem gera é o banco.</summary>
+    public static Plataforma ParaModel(this InserirPlataformaRequestApiModel request) => new()
+    {
+        Nome = request.Nome,
+        Fabricante = request.Fabricante,
+        AnoLancamento = request.AnoLancamento,
+    };
+
+    /// <summary>Converte o corpo do PUT na entidade, com o id que veio da rota.</summary>
+    public static Plataforma ParaModel(this AlterarPlataformaRequestApiModel request, int id) => new()
+    {
+        Id = id,
+        Nome = request.Nome,
+        Fabricante = request.Fabricante,
+        AnoLancamento = request.AnoLancamento,
+    };
 }
