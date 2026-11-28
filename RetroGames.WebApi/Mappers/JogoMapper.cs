@@ -1,3 +1,4 @@
+using RetroGames.Model.Model;
 using RetroGames.Repository.Modelos;
 using RetroGames.Services.ServiceModels;
 using RetroGames.WebApi.ApiModels;
@@ -51,6 +52,39 @@ public static class JogoMapper
         DescricaoCondicao = detalhe.DescricaoCondicaoJogo,
         Generos = detalhe.Generos.ParaResponse(),
     };
+
+    /// <summary>
+    /// Converte o corpo do POST na entidade. Os gêneros não entram aqui: o controller os
+    /// entrega ao Service à parte. Ativo e data de cadastro são definidos pelo Service.
+    /// </summary>
+    public static Jogo ParaModel(this InserirJogoRequestApiModel request) => new()
+    {
+        Nome = request.Nome,
+        Descricao = DescricaoOuNulo(request.Descricao),
+        AnoLancamento = request.AnoLancamento,
+        Preco = request.Preco,
+        Estoque = request.Estoque,
+        IdPlataforma = request.IdPlataforma,
+        IdCondicaoJogo = request.IdCondicaoJogo,
+    };
+
+    /// <summary>Converte o corpo do PUT na entidade, com o id que veio da rota.</summary>
+    public static Jogo ParaModel(this AlterarJogoRequestApiModel request, int id) => new()
+    {
+        Id = id,
+        Nome = request.Nome,
+        Descricao = DescricaoOuNulo(request.Descricao),
+        AnoLancamento = request.AnoLancamento,
+        Preco = request.Preco,
+        Estoque = request.Estoque,
+        Ativo = request.Ativo,
+        IdPlataforma = request.IdPlataforma,
+        IdCondicaoJogo = request.IdCondicaoJogo,
+    };
+
+    /// <summary>Descrição vazia ou só com espaços vira null (ds_jogo é a única coluna opcional).</summary>
+    private static string? DescricaoOuNulo(string? descricao) =>
+        string.IsNullOrWhiteSpace(descricao) ? null : descricao.Trim();
 
     /// <summary>Monta a página de resposta: os itens convertidos e os totais.</summary>
     public static PaginaResponseApiModel<ListarJogoResponseApiModel> ParaPaginaResponse(
