@@ -47,3 +47,25 @@ body {
   background-color: var(--retro-roxo-escuro);
   color: #cfc4e6;
 }
+
+.card-jogo {
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-jogo:hover,
+.card-jogo:focus-within {
+  transform: translateY(-3px);
+  border-color: var(--retro-magenta);
+  box-shadow: 4px 4px 0 var(--retro-roxo);
+}
+
+.plataforma-badge {
+  background-color: var(--retro-ciano);
+  color: var(--retro-roxo-escuro);
+}
+
+.preco {
+  color: var(--retro-roxo);
+  font-size: 1.1rem;
+}
