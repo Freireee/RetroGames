@@ -38,4 +38,18 @@ public static class BusinessErrors
     /// <summary>Um dos gêneros informados no jogo não existe (RN05).</summary>
     public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) GENERO_NAO_ENCONTRADO =
         (105, "Gênero não encontrado.", HttpStatusCode.NotFound);
+
+    // ----- Módulo de Compras (versão básica: 106, 110 e 111) -----
+
+    /// <summary>Cadastro com um e-mail que já tem conta (C01).</summary>
+    public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) EMAIL_JA_CADASTRADO =
+        (106, "Já existe uma conta com este e-mail.", HttpStatusCode.Conflict);
+
+    /// <summary>Pedido com jogo inexistente ou inativo (C04).</summary>
+    public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) JOGO_INDISPONIVEL =
+        (110, "Um ou mais jogos não estão disponíveis para venda.", HttpStatusCode.BadRequest);
+
+    /// <summary>Pedido com quantidade maior que o estoque (C04).</summary>
+    public static readonly (int Code, string DefaultMessage, HttpStatusCode Status) ESTOQUE_INSUFICIENTE =
+        (111, "Estoque insuficiente.", HttpStatusCode.Conflict);
 }

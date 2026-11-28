@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using RetroGames.Model.Constantes;
 using RetroGames.Model.Model;
+using RetroGames.Repository.Base;
 using RetroGames.Repository.Interfaces;
+using RetroGames.Services.Erros;
 using RetroGames.Services.Interfaces;
 
 namespace RetroGames.Services.Services;
@@ -30,6 +32,39 @@ public class AutenticacaoService(IRepositorySet repositorio, IPasswordHasher<Usu
 
         var resultado = hasher.VerifyHashedPassword(usuario, usuario.SenhaHash, senha);
         return resultado == PasswordVerificationResult.Failed ? null : usuario;
+    }
+
+    public async Task<Usuario> CadastrarClienteAsync(string nome, string email, string senha)
+    {
+        email = email.Trim();
+
+        // A conferência dá a mensagem clara no caso comum...
+        if (await repositorio.Usuario.BuscarPorEmailAsync(email) is not null)
+        {
+            throw new BusinessRuleException(BusinessErrors.EMAIL_JA_CADASTRADO);
+        }
+
+        var cliente = new Usuario
+        {
+            Nome = nome.Trim(),
+            Email = email,
+            IdPerfil = PerfilIds.Cliente,
+            Ativo = true,
+            DataCadastro = DateTime.UtcNow,
+        };
+        cliente.SenhaHash = hasher.HashPassword(cliente, senha); // RS04: só o hash vai ao banco
+
+        try
+        {
+            cliente.Id = await repositorio.Usuario.InserirAsync(cliente);
+        }
+        catch (RegistroDuplicadoException)
+        {
+            // ...e o UNIQUE de ds_email cobre duas contas criadas ao mesmo tempo.
+            throw new BusinessRuleException(BusinessErrors.EMAIL_JA_CADASTRADO);
+        }
+
+        return cliente;
     }
 
     public async Task GarantirAdministradorInicialAsync(string email, string senha)

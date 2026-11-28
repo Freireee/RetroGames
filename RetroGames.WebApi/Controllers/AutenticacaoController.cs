@@ -37,6 +37,24 @@ public class AutenticacaoController(IAutenticacaoService autenticacaoService) : 
         return Ok(new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>(ParaResponse(principal)));
     }
 
+    /// <summary>
+    /// POST /api/Autenticacao/cadastrar: cria a conta de um cliente (C01) e já inicia a sessão.
+    /// Responde 201 com o usuário. E-mail já usado: 409 com o código 106.
+    /// </summary>
+    [HttpPost("cadastrar")]
+    [AllowAnonymous]
+    public async Task<ActionResult<RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>>> Cadastrar(
+        CadastrarRequestApiModel request)
+    {
+        var cliente = await autenticacaoService.CadastrarClienteAsync(request.Nome, request.Email, request.Senha);
+
+        var principal = cliente.ParaClaimsPrincipal();
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal);
+
+        return Created("/api/Autenticacao/eu",
+            new RetroGamesResponseApiModel<UsuarioLogadoResponseApiModel>(ParaResponse(principal)));
+    }
+
     /// <summary>POST /api/Autenticacao/logout: apaga o cookie e encerra a sessão.</summary>
     [HttpPost("logout")] // usuário logado: vale a política padrão
     public async Task<ActionResult<RetroGamesResponseApiModel>> Logout()
