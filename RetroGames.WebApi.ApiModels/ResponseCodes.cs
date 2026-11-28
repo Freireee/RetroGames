@@ -13,4 +13,12 @@ public static class ResponseCodes
 
     /// <summary>Exceção não tratada. A mensagem genérica é definida no GlobalExceptionHandler.</summary>
     public const int ERRO = 1;
+
+    /// <summary>O corpo da requisição não chegou (proteção extra do FluentValidationFilter).</summary>
+    public static readonly (int Code, string DefaultMessage) MODEL_NULL =
+        (2, "O modelo veio nulo.");
+
+    /// <summary>Erro de formato: validator recusou, JSON malformado ou valor que não converte.</summary>
+    public static readonly (int Code, string DefaultMessage) MODEL_STATE_INVALIDO =
+        (3, "Há um erro com o modelo enviado.");
 }

@@ -41,6 +41,16 @@ public class RetroGamesResponseApiModel<T> : RetroGamesResponseApiModel
         Data = data;
     }
 
+    /// <summary>
+    /// Resposta com código, mensagem e dados. Usada na falha de validação (código 3),
+    /// a única resposta de erro que leva data: os erros indexados por campo.
+    /// </summary>
+    public RetroGamesResponseApiModel(int responseCode, string? errorMessage, T data)
+        : base(responseCode, errorMessage)
+    {
+        Data = data;
+    }
+
     /// <summary>O conteúdo da resposta (um ApiModel, uma lista ou uma página).</summary>
     [JsonPropertyOrder(2)]
     public T? Data { get; set; }

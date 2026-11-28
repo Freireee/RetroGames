@@ -1,3 +1,7 @@
+using FluentValidation;
+using Microsoft.AspNetCore.Mvc;
+using RetroGames.WebApi.ActionFilters;
+using RetroGames.WebApi.ApiModels;
 using RetroGames.WebApi.Configuration;
 using RetroGames.WebApi.Middlewares;
 
@@ -21,7 +25,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
 // 1. Serviços (injeção de dependência)
 builder.Services.AddRepositorios(connectionString);
 builder.Services.AddServicosDeNegocio();
-builder.Services.AddControllers();
+builder.Services.AddControllers(opcoes => opcoes.Filters.Add<FluentValidationFilter>())
+    .ConfigureApiBehaviorOptions(opcoes =>
+    {
+        // Quando o dado nem chega a virar objeto (JSON malformado, "abc" onde se espera número),
+        // o [ApiController] recusa antes do validator. A resposta segue o envelope, sem lista de campos.
+        opcoes.InvalidModelStateResponseFactory = _ => new BadRequestObjectResult(new RetroGamesResponseApiModel(
+            ResponseCodes.MODEL_STATE_INVALIDO.Code, ResponseCodes.MODEL_STATE_INVALIDO.DefaultMessage));
+    });
+builder.Services.AddValidatorsFromAssemblyContaining<Program>(); // registra todo AbstractValidator do projeto
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
