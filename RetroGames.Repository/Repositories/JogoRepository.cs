@@ -199,6 +199,58 @@ public class JogoRepository(RepositoryConfig config) : RepositoryBase(config), I
     }
 
     /// <summary>Converte a linha atual do leitor num objeto Jogo, coluna por coluna.</summary>
+    public async Task<List<Jogo>> BuscarPorIdsAsync(List<int> ids)
+    {
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+
+        // Um parâmetro por jogo (@id0, @id1...): todos os jogos numa única consulta.
+        var parametros = ids.Select((_, indice) => $"@id{indice}");
+        var sql = $"""
+            SELECT co_seq_jogo, no_jogo, ds_jogo, co_plataforma, co_condicao_jogo,
+                   nu_ano_lancamento, vl_preco, qt_estoque, st_ativo, dt_cadastro
+            FROM tb_jogo
+            WHERE co_seq_jogo IN ({string.Join(", ", parametros)})
+            """;
+
+        await using var conexao = await CriarConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        for (var indice = 0; indice < ids.Count; indice++)
+        {
+            AdicionarParametro(comando, $"@id{indice}", ids[indice]);
+        }
+        await using var leitor = await comando.ExecuteReaderAsync();
+
+        var jogos = new List<Jogo>();
+        while (await leitor.ReadAsync())
+        {
+            jogos.Add(Mapear(leitor));
+        }
+        return jogos;
+    }
+
+    public async Task<bool> BaixarEstoqueAsync(int id, int quantidade)
+    {
+        // A condição qt_estoque >= @quantidade evita estoque negativo mesmo com duas compras
+        // simultâneas: se outra compra levou o estoque antes, nenhuma linha é alterada.
+        // O Repository só informa se baixou; quem decide o que fazer é o PedidoService.
+        const string sql = """
+            UPDATE tb_jogo
+            SET qt_estoque = qt_estoque - @quantidade
+            WHERE co_seq_jogo = @id AND qt_estoque >= @quantidade
+            """;
+
+        await using var conexao = await CriarConexaoAsync();
+        await using var comando = CriarComando(conexao, sql);
+        AdicionarParametro(comando, "@id", id);
+        AdicionarParametro(comando, "@quantidade", quantidade);
+
+        var linhasAlteradas = await ExecutarGravacaoAsync(comando);
+        return linhasAlteradas == 1;
+    }
+
     private static Jogo Mapear(DbDataReader leitor) => new()
     {
         Id = leitor.GetInt32("co_seq_jogo"),

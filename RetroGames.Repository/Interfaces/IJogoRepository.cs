@@ -23,4 +23,13 @@ public interface IJogoRepository
 
     /// <summary>Marca o jogo como inativo (st_ativo). Jogo nunca é apagado.</summary>
     Task DesativarAsync(int id);
+
+    /// <summary>Os jogos dos ids informados (ativos ou não), numa única consulta.</summary>
+    Task<List<Jogo>> BuscarPorIdsAsync(List<int> ids);
+
+    /// <summary>
+    /// Baixa a quantidade do estoque, só se houver estoque suficiente.
+    /// Devolve false quando não havia estoque (nenhuma linha alterada).
+    /// </summary>
+    Task<bool> BaixarEstoqueAsync(int id, int quantidade);
 }
