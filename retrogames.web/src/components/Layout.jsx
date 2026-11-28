@@ -1,11 +1,13 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAutenticacao } from '../hooks/useAutenticacao'
+import { useCarrinho } from '../hooks/useCarrinho'
 
 // Moldura comum a todas as páginas: menu, área da página (<Outlet />) e rodapé.
 // O menu muda conforme quem está logado. Esconder opções é só usabilidade:
 // quem protege de verdade é a API (RS03).
 export default function Layout() {
   const { usuario, estaAutenticado, ehAdministrador, sair } = useAutenticacao()
+  const { quantidadeTotal } = useCarrinho()
   const navegar = useNavigate()
 
   async function aoSair() {
@@ -38,6 +40,13 @@ export default function Layout() {
                   Catálogo
                 </NavLink>
               </li>
+              {estaAutenticado && !ehAdministrador && (
+                <li className="nav-item">
+                  <NavLink className="nav-link" to="/meus-pedidos">
+                    Meus pedidos
+                  </NavLink>
+                </li>
+              )}
               {ehAdministrador && (
                 <li className="nav-item dropdown">
                   <button
@@ -55,7 +64,18 @@ export default function Layout() {
                 </li>
               )}
             </ul>
-            <div className="d-flex align-items-center gap-2">
+            <div className="d-flex flex-wrap align-items-center gap-2 py-2 py-md-0">
+              {!ehAdministrador && (
+                <NavLink className="btn btn-sm btn-outline-light position-relative me-2" to="/carrinho">
+                  🛒 Carrinho
+                  {quantidadeTotal > 0 && (
+                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill contador-carrinho">
+                      {quantidadeTotal}
+                      <span className="visually-hidden"> itens no carrinho</span>
+                    </span>
+                  )}
+                </NavLink>
+              )}
               {estaAutenticado ? (
                 <>
                   <span className="navbar-text">Olá, {usuario.nome}</span>
