@@ -1,1 +1,49 @@
-/* Ajustes visuais complementares ao Bootstrap. */
+/* Ajustes visuais complementares ao Bootstrap: a identidade retrô do RetroGames. */
+:root {
+  --retro-roxo: #2b1055;
+  --retro-roxo-escuro: #1a0933;
+  --retro-magenta: #e0218a;
+  --retro-ciano: #00c2d1;
+  --bs-primary: #6f2dbd;
+  --bs-primary-rgb: 111, 45, 189;
+  --bs-link-color: #6f2dbd;
+  --bs-link-hover-color: #e0218a;
+}
+
+body {
+  background-color: #f6f3fb;
+}
+
+.marca {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.navbar-retro {
+  background: linear-gradient(90deg, var(--retro-roxo-escuro), var(--retro-roxo));
+  border-bottom: 3px solid var(--retro-magenta);
+}
+
+.navbar-retro .marca {
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--retro-magenta);
+}
+
+.navbar-retro .nav-link.active {
+  color: var(--retro-ciano);
+}
+
+.btn-primary {
+  --bs-btn-bg: #6f2dbd;
+  --bs-btn-border-color: #6f2dbd;
+  --bs-btn-hover-bg: #5a1fa3;
+  --bs-btn-hover-border-color: #5a1fa3;
+  --bs-btn-active-bg: #4b1a87;
+}
+
+.rodape {
+  background-color: var(--retro-roxo-escuro);
+  color: #cfc4e6;
+}
