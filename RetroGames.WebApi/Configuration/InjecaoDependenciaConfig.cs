@@ -47,6 +47,7 @@ public static class InjecaoDependenciaConfig
         services.AddScoped<IGeneroService, GeneroService>();
         services.AddScoped<ICondicaoJogoService, CondicaoJogoService>();
         services.AddScoped<IAutenticacaoService, AutenticacaoService>();
+        services.AddScoped<IPedidoService, PedidoService>();
 
         // Quem está logado: a WebApi lê o cookie e entrega ao Service só a interface.
         services.AddHttpContextAccessor();
