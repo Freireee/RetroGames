@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { formatarPreco } from '../lib/formato'
+import CapaJogo from './CapaJogo'
 
 // Cartão de um jogo no catálogo. Só recebe dados por props: não busca nada sozinho.
 export default function CardJogo({ jogo }) {
@@ -7,6 +8,7 @@ export default function CardJogo({ jogo }) {
 
   return (
     <article className="card h-100 card-jogo">
+      <CapaJogo jogo={jogo} />
       <div className="card-body d-flex flex-column">
         <span className="badge plataforma-badge align-self-start mb-2">{jogo.nomePlataforma}</span>
         <h2 className="h6 card-title">{jogo.nome}</h2>

@@ -86,10 +86,10 @@ export default function Catalogo() {
 
   return (
     <>
-      <div className="mb-4">
-        <h1 className="marca h3 mb-1">Catálogo</h1>
-        <p className="text-body-secondary mb-0">Clássicos de 8, 16 e 32 bits, prontos para a sua coleção.</p>
-      </div>
+      <section className="vitrine mb-4">
+        <h1 className="marca mb-2">Catálogo</h1>
+        <p className="mb-0">Clássicos de 8, 16 e 32 bits, testados e prontos para a sua coleção.</p>
+      </section>
 
       <form className="row g-2 mb-4" onSubmit={buscar} role="search">
         <div className="col-12 col-md-5">

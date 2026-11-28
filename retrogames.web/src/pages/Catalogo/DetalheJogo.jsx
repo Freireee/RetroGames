@@ -5,6 +5,7 @@ import { obterMensagemErro } from '../../api/erros'
 import { formatarPreco } from '../../lib/formato'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
 import AdicionarAoCarrinho from '../../components/AdicionarAoCarrinho'
+import CapaJogo from '../../components/CapaJogo'
 
 // Página de um jogo, no endereço /jogos/:id. O id vem da rota (useParams).
 // Jogo inexistente ou inativo: a API responde 404 (código 103) e a tela mostra a mensagem.
@@ -55,7 +56,12 @@ export default function DetalheJogo() {
   return (
     <>
       {voltar}
-      <article className="card detalhe-jogo">
+      <article className="card detalhe-jogo overflow-hidden">
+        <div className="row g-0">
+        <div className="col-12 col-md-5">
+          <CapaJogo jogo={jogo} grande />
+        </div>
+        <div className="col-12 col-md-7">
         <div className="card-body p-4">
           <span className="badge plataforma-badge mb-2">{jogo.nomePlataforma}</span>
           <h1 className="h3 marca">{jogo.nome}</h1>
@@ -78,6 +84,8 @@ export default function DetalheJogo() {
 
           <p className="preco display-6 mt-4 mb-3">{formatarPreco(jogo.preco)}</p>
           <AdicionarAoCarrinho jogo={jogo} />
+        </div>
+        </div>
         </div>
       </article>
     </>

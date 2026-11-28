@@ -69,3 +69,129 @@ body {
   color: var(--retro-roxo);
   font-size: 1.1rem;
 }
+
+/* ---------- Componentes do Bootstrap na cor do RetroGames ---------- */
+.pagination {
+  --bs-pagination-color: #6f2dbd;
+  --bs-pagination-hover-color: #e0218a;
+  --bs-pagination-focus-color: #6f2dbd;
+  --bs-pagination-active-bg: #6f2dbd;
+  --bs-pagination-active-border-color: #6f2dbd;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #6f2dbd;
+  --bs-btn-border-color: #6f2dbd;
+  --bs-btn-hover-bg: #6f2dbd;
+  --bs-btn-hover-border-color: #6f2dbd;
+  --bs-btn-active-bg: #5a1fa3;
+  --bs-btn-active-border-color: #5a1fa3;
+}
+
+.text-primary,
+.spinner-border.text-primary {
+  color: #6f2dbd !important;
+}
+
+/* Foco visível ao navegar pelo teclado (acessibilidade). */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  outline: 3px solid var(--retro-ciano);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ---------- Vitrine do catálogo ---------- */
+.vitrine {
+  background:
+    linear-gradient(120deg, rgba(43, 16, 85, 0.95), rgba(111, 45, 189, 0.9)),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.04) 3px 4px);
+  color: #fff;
+  border-radius: 1rem;
+  border-bottom: 4px solid var(--retro-magenta);
+  padding: 2rem 1.5rem;
+}
+
+.vitrine h1 {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-shadow: 3px 3px 0 var(--retro-magenta);
+}
+
+/* ---------- Capa desenhada dos jogos ---------- */
+.capa-jogo {
+  position: relative;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.08) 3px 4px),
+    linear-gradient(135deg, var(--cor-capa), var(--retro-roxo-escuro));
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+
+.capa-jogo-grande {
+  height: 100%;
+  min-height: 220px;
+  border-radius: 0;
+}
+
+.capa-icone {
+  font-size: 2.25rem;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35));
+}
+
+.capa-jogo-grande .capa-icone {
+  font-size: 4rem;
+}
+
+.capa-plataforma {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 0.5rem;
+}
+
+/* ---------- Carrinho ---------- */
+.contador-carrinho {
+  background-color: var(--retro-magenta);
+}
+
+.quantidade {
+  width: auto;
+}
+
+.quantidade .input-group-text {
+  min-width: 2.5rem;
+}
+
+.quantidade .btn {
+  min-width: 2.25rem; /* área de toque confortável */
+}
+
+.subtotal {
+  min-width: 6.5rem;
+}
+
+.resumo-pedido {
+  border: 2px solid var(--retro-roxo);
+  box-shadow: 4px 4px 0 var(--retro-magenta);
+}
+
+@media (min-width: 992px) {
+  .resumo-pedido {
+    position: sticky;
+    top: 5rem;
+  }
+}
