@@ -4,6 +4,7 @@ import { jogoApi } from '../../api/servicos'
 import { obterMensagemErro } from '../../api/erros'
 import { formatarPreco } from '../../lib/formato'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
+import AdicionarAoCarrinho from '../../components/AdicionarAoCarrinho'
 
 // Página de um jogo, no endereço /jogos/:id. O id vem da rota (useParams).
 // Jogo inexistente ou inativo: a API responde 404 (código 103) e a tela mostra a mensagem.
@@ -75,7 +76,8 @@ export default function DetalheJogo() {
           {/* Descrição é opcional: sem ela, nada aparece (nunca "null"). */}
           {jogo.descricao && <p className="mt-3 mb-0">{jogo.descricao}</p>}
 
-          <p className="preco display-6 mt-4 mb-0">{formatarPreco(jogo.preco)}</p>
+          <p className="preco display-6 mt-4 mb-3">{formatarPreco(jogo.preco)}</p>
+          <AdicionarAoCarrinho jogo={jogo} />
         </div>
       </article>
     </>

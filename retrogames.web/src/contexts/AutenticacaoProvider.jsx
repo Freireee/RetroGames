@@ -29,6 +29,13 @@ export default function AutenticacaoProvider({ children }) {
     return logado
   }, [])
 
+  // Cadastro de cliente (C01): a API já inicia a sessão, então o usuário entra logado.
+  const cadastrar = useCallback(async (cliente) => {
+    const logado = await autenticacaoApi.cadastrar(cliente)
+    setUsuario(logado)
+    return logado
+  }, [])
+
   const sair = useCallback(async () => {
     try {
       await autenticacaoApi.sair()
@@ -44,9 +51,10 @@ export default function AutenticacaoProvider({ children }) {
       estaAutenticado: usuario !== null,
       ehAdministrador: usuario?.perfil === Perfis.Administrador,
       entrar,
+      cadastrar,
       sair,
     }),
-    [usuario, carregando, entrar, sair],
+    [usuario, carregando, entrar, cadastrar, sair],
   )
 
   return <AutenticacaoContext.Provider value={valor}>{children}</AutenticacaoContext.Provider>
