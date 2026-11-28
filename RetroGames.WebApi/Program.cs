@@ -1,4 +1,5 @@
 using RetroGames.WebApi.Configuration;
+using RetroGames.WebApi.Middlewares;
 
 // Lê o arquivo .env (procurando também nas pastas acima, até a raiz do repositório) e
 // coloca cada linha nas variáveis de ambiente. Precisa vir antes do CreateBuilder,
@@ -21,11 +22,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
 builder.Services.AddRepositorios(connectionString);
 builder.Services.AddServicosDeNegocio();
 builder.Services.AddControllers();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+builder.Services.AddProblemDetails();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
 // 2. Pipeline HTTP: a requisição passa por cada etapa, na ordem em que aparecem.
+app.UseExceptionHandler(); // primeira etapa: pega a exceção de qualquer etapa seguinte
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi(); // descrição da API em /openapi/v1.json
