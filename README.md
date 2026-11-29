@@ -47,3 +47,9 @@ RetroGames/
 - `docs/MODULO_COMPRAS.md` — o que o Módulo de Compras acrescentou à especificação: endpoints,
   tabelas, regras, códigos de erro e rastreabilidade (requisito → código → teste).
 - `AGENTS.md` — regras do projeto para o assistente de IA.
+
+## Como o projeto foi desenvolvido
+
+Usei o Claude Code como assistente durante todo o desenvolvimento, seguindo as regras do `AGENTS.md`. O processo foi sempre o mesmo: eu passava o roteiro da aula, o assistente propunha o código etapa por etapa, e eu aplicava, testava e conferia na minha máquina (Swagger, site e `dotnet test`) antes de cada commit.
+
+Aprendi com os problemas reais do caminho: instalar o MySQL e o Node no Ubuntu, descobrir que a API não subia porque o banco não existia, entender o erro `ECONNREFUSED` do proxy e resolver os conflitos do `git am`. Cada um virou um exemplo concreto dos conceitos da disciplina.
