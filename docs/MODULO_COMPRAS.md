@@ -73,5 +73,7 @@ da transação e o banco desfaz pedido e itens.
 | 4. Consistência e padrões | Botão principal sempre roxo; Remover/Excluir sempre em vermelho |
 | 5. Prevenção de erros | Quantidade limitada a 1–10 e ao estoque; jogo esgotado não entra no carrinho |
 | 6. Reconhecer em vez de lembrar | Resumo do pedido ao lado do botão Finalizar |
+| 7. Flexibilidade e eficiência | Filtros na URL (link compartilhável); Enter envia a busca |
+| 8. Estética e design minimalista | Cartão do jogo só com capa, nome, plataforma, preço e um botão |
 | 9. Diagnosticar e corrigir erros | Erros embaixo de cada campo no cadastro; "Estoque insuficiente." mantendo o carrinho |
 | 10. Ajuda e documentação | Regra da senha no cadastro; carrinho vazio indica o próximo passo |
