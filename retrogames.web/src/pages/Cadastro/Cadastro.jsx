@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { obterErrosDosCampos, obterMensagemErro } from '../../api/erros'
 import { useAutenticacao } from '../../hooks/useAutenticacao'
+import { PixelTexto } from '../../components/PixelArte'
 
 // Cadastro de cliente (C01). A API cria a conta e já inicia a sessão:
 // o cliente sai daqui logado, direto para onde queria ir (voltarPara) ou para o catálogo.
@@ -39,9 +40,12 @@ export default function Cadastro() {
   const classeCampo = (campo) => `form-control ${errosCampos[campo] ? 'is-invalid' : ''}`
 
   return (
-    <div className="row justify-content-center">
+    <div className="row justify-content-center acesso">
       <div className="col-12 col-sm-10 col-md-7 col-lg-5">
-        <div className="card shadow-sm">
+        <div className="card">
+          <div className="acesso-topo">
+            <PixelTexto texto="Novo jogador" escala={3} cor="#ffd23f" sombra="#1b1726" />
+          </div>
           <div className="card-body p-4">
             <h1 className="h4 marca mb-1">Criar conta</h1>
             <p className="text-body-secondary small mb-3">Cadastre-se para comprar e acompanhar seus pedidos.</p>

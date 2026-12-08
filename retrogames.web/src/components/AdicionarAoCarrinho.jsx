@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { QUANTIDADE_MAXIMA } from '../contexts/CarrinhoProvider'
 import { useCarrinho } from '../hooks/useCarrinho'
+import { PixelSprite } from './PixelArte'
 
 // Escolha da quantidade e botão "Adicionar ao carrinho" (C03), no detalhe do jogo.
 // Jogo esgotado não pode ser adicionado (prevenção de erros).
@@ -47,13 +48,14 @@ export default function AdicionarAoCarrinho({ jogo }) {
           </select>
         </div>
         <button type="button" className="btn btn-primary btn-lg" onClick={aoAdicionar} disabled={noCarrinho >= limite}>
-          🛒 Adicionar ao carrinho
+          <PixelSprite nome="carrinho" tamanho={22} /> Adicionar ao carrinho
         </button>
       </div>
       <div aria-live="polite" className="mt-2 small">
         {adicionado && (
-          <span className="text-success">
-            ✔ Adicionado! <Link to="/carrinho">Ver carrinho</Link> ou <Link to="/">continuar comprando</Link>.
+          <span className="aviso-adicionado">
+            <PixelSprite nome="check" tamanho={16} /> Adicionado! <Link to="/carrinho">Ver carrinho</Link> ou{' '}
+            <Link to="/">continuar comprando</Link>.
           </span>
         )}
         {!adicionado && noCarrinho > 0 && (

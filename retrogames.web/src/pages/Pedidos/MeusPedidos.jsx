@@ -40,7 +40,7 @@ export default function MeusPedidos() {
       <h1 className="h3 marca mb-4">Meus pedidos</h1>
 
       {pedidoCriado && (
-        <div className="alert alert-success" role="status">
+        <div className="alert alert-success aviso-compra" role="status">
           🎉 Compra finalizada! Seu pedido nº {pedidoCriado} foi registrado.
         </div>
       )}
@@ -57,7 +57,7 @@ export default function MeusPedidos() {
       {!carregando && !erro && pedidos.length > 0 && (
         <div className="d-flex flex-column gap-3">
           {pedidos.map((pedido) => (
-            <article key={pedido.id} className={`card ${pedido.id === pedidoCriado ? 'border-success' : ''}`}>
+            <article key={pedido.id} className={`card pedido ${pedido.id === pedidoCriado ? 'pedido-novo' : ''}`}>
               <div className="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
                 <div>
                   <strong>Pedido nº {pedido.id}</strong>

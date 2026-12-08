@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { obterMensagemErro } from '../../api/erros'
 import { useAutenticacao } from '../../hooks/useAutenticacao'
+import { PixelTexto } from '../../components/PixelArte'
 
 // Login por e-mail e senha. Se o usuário veio de uma página protegida, a URL traz o
 // destino (/login?voltarPara=/admin/jogos), e depois do login ele volta para lá.
@@ -31,9 +32,12 @@ export default function Login() {
   }
 
   return (
-    <div className="row justify-content-center">
+    <div className="row justify-content-center acesso">
       <div className="col-12 col-sm-10 col-md-6 col-lg-4">
-        <div className="card shadow-sm">
+        <div className="card">
+          <div className="acesso-topo">
+            <PixelTexto texto="Player 1" escala={3} cor="#ffd23f" sombra="#1b1726" />
+          </div>
           <div className="card-body p-4">
             <h1 className="h4 marca mb-3">Entrar</h1>
             {erro && <div className="alert alert-danger py-2" role="alert">{erro}</div>}

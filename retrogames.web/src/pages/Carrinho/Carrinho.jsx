@@ -6,6 +6,7 @@ import { formatarPreco } from '../../lib/formato'
 import { QUANTIDADE_MAXIMA } from '../../contexts/CarrinhoProvider'
 import { useCarrinho } from '../../hooks/useCarrinho'
 import { EstadoVazio } from '../../components/MensagensEstado'
+import CapaJogo from '../../components/CapaJogo'
 
 // Carrinho (C03) e finalização da compra (C04). Os preços aqui são só para o cliente ver:
 // a API recalcula tudo com os preços do banco. Só vão para a API o id do jogo e a quantidade.
@@ -51,12 +52,13 @@ export default function Carrinho() {
 
       <div className="row g-4">
         <div className="col-12 col-lg-8">
-          <ul className="list-group">
+          <ul className="list-group lista-carrinho">
             {itens.map((item) => {
               const limite = Math.min(QUANTIDADE_MAXIMA, item.estoque)
               return (
                 <li key={item.idJogo} className="list-group-item py-3">
                   <div className="d-flex flex-wrap align-items-center gap-3">
+                    <CapaJogo jogo={{ nome: item.nome, nomePlataforma: item.nomePlataforma, idJogo: item.idJogo }} tamanho="mini" />
                     <div className="flex-grow-1">
                       <span className="badge plataforma-badge mb-1">{item.nomePlataforma}</span>
                       <div>

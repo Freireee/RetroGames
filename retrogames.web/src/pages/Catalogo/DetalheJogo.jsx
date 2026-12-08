@@ -6,6 +6,7 @@ import { formatarPreco } from '../../lib/formato'
 import { Carregando, MensagemErro } from '../../components/MensagensEstado'
 import AdicionarAoCarrinho from '../../components/AdicionarAoCarrinho'
 import CapaJogo from '../../components/CapaJogo'
+import { corDaPlataforma } from '../../lib/pixelArte'
 
 // Página de um jogo, no endereço /jogos/:id. O id vem da rota (useParams).
 // Jogo inexistente ou inativo: a API responde 404 (código 103) e a tela mostra a mensagem.
@@ -52,40 +53,50 @@ export default function DetalheJogo() {
   }
 
   const esgotado = jogo.estoque === 0
+  const ultimas = !esgotado && jogo.estoque <= 2
 
   return (
     <>
       {voltar}
-      <article className="card detalhe-jogo overflow-hidden">
-        <div className="row g-0">
-        <div className="col-12 col-md-5">
-          <CapaJogo jogo={jogo} grande />
+      <article className="detalhe-jogo" style={{ '--cor-cartucho': corDaPlataforma(jogo.nomePlataforma) }}>
+        <div className="detalhe-capa">
+          <div className={`cartucho cartucho-grande ${esgotado ? 'cartucho-esgotado' : ''}`}>
+            <div className="cartucho-topo" aria-hidden="true" />
+            <div className="cartucho-rotulo">
+              <CapaJogo jogo={jogo} grande />
+            </div>
+            {esgotado && <span className="selo selo-esgotado">Esgotado</span>}
+          </div>
         </div>
-        <div className="col-12 col-md-7">
-        <div className="card-body p-4">
-          <span className="badge plataforma-badge mb-2">{jogo.nomePlataforma}</span>
-          <h1 className="h3 marca">{jogo.nome}</h1>
 
-          <dl className="row mt-3 mb-0">
-            <dt className="col-5 col-sm-3">Ano</dt>
-            <dd className="col-7 col-sm-9">{jogo.anoLancamento}</dd>
-            <dt className="col-5 col-sm-3">Condição</dt>
-            <dd className="col-7 col-sm-9">{jogo.descricaoCondicao}</dd>
-            <dt className="col-5 col-sm-3">Gêneros</dt>
-            <dd className="col-7 col-sm-9">{jogo.generos.map((genero) => genero.nome).join(', ')}</dd>
-            <dt className="col-5 col-sm-3">Estoque</dt>
-            <dd className="col-7 col-sm-9">
-              {esgotado ? <span className="badge text-bg-secondary">Esgotado</span> : `${jogo.estoque} unidade(s)`}
-            </dd>
-          </dl>
+        <div className="detalhe-info">
+          <span className="plataforma-badge">{jogo.nomePlataforma}</span>
+          <h1 className="detalhe-nome">{jogo.nome}</h1>
+
+          <ul className="lista-fichas">
+            <li><span>Ano</span>{jogo.anoLancamento}</li>
+            <li><span>Condição</span>{jogo.descricaoCondicao}</li>
+            <li><span>Gêneros</span>{jogo.generos.map((genero) => genero.nome).join(', ')}</li>
+          </ul>
 
           {/* Descrição é opcional: sem ela, nada aparece (nunca "null"). */}
-          {jogo.descricao && <p className="mt-3 mb-0">{jogo.descricao}</p>}
+          {jogo.descricao && <p className="detalhe-descricao">{jogo.descricao}</p>}
 
-          <p className="preco display-6 mt-4 mb-3">{formatarPreco(jogo.preco)}</p>
-          <AdicionarAoCarrinho jogo={jogo} />
-        </div>
-        </div>
+          <div className="detalhe-compra">
+            <div className="d-flex flex-wrap align-items-center gap-3 mb-3">
+              <strong className="etiqueta-preco etiqueta-grande">{formatarPreco(jogo.preco)}</strong>
+              <span className={`estoque ${esgotado ? 'estoque-zero' : ultimas ? 'estoque-baixo' : ''}`}>
+                {esgotado
+                  ? 'Esgotado'
+                  : jogo.estoque === 1
+                    ? 'Última unidade!'
+                    : ultimas
+                      ? `Só restam ${jogo.estoque} unidades`
+                      : `${jogo.estoque} unidades em estoque`}
+              </span>
+            </div>
+            <AdicionarAoCarrinho jogo={jogo} />
+          </div>
         </div>
       </article>
     </>

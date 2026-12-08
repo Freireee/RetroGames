@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAutenticacao } from '../hooks/useAutenticacao'
 import { useCarrinho } from '../hooks/useCarrinho'
+import { PixelSprite, PixelTexto } from './PixelArte'
 
 // Moldura comum a todas as páginas: menu, área da página (<Outlet />) e rodapé.
 // O menu muda conforme quem está logado. Esconder opções é só usabilidade:
@@ -19,8 +20,9 @@ export default function Layout() {
     <div className="d-flex flex-column min-vh-100">
       <nav className="navbar navbar-expand-md navbar-dark navbar-retro sticky-top">
         <div className="container">
-          <Link className="navbar-brand marca" to="/">
-            <span aria-hidden="true">▶</span> RetroGames
+          <Link className="navbar-brand marca-logo" to="/" aria-label="RetroGames, página inicial">
+            <PixelSprite nome="cartucho" tamanho={26} />
+            <PixelTexto texto="RetroGames" escala={2.4} cor="#fff7e0" sombra="#e0218a" />
           </Link>
           <button
             className="navbar-toggler"
@@ -66,10 +68,11 @@ export default function Layout() {
             </ul>
             <div className="d-flex flex-wrap align-items-center gap-2 py-2 py-md-0">
               {!ehAdministrador && (
-                <NavLink className="btn btn-sm btn-outline-light position-relative me-2" to="/carrinho">
-                  🛒 Carrinho
+                <NavLink className="btn btn-sm botao-carrinho position-relative me-2" to="/carrinho">
+                  <PixelSprite nome="carrinho" tamanho={18} /> Carrinho
                   {quantidadeTotal > 0 && (
-                    <span className="position-absolute top-0 start-100 translate-middle badge rounded-pill contador-carrinho">
+                    // key muda a cada item: o contador "pula" e o cliente vê que o carrinho mudou
+                    <span key={quantidadeTotal} className="position-absolute top-0 start-100 translate-middle badge rounded-pill contador-carrinho">
                       {quantidadeTotal}
                       <span className="visually-hidden"> itens no carrinho</span>
                     </span>
@@ -84,7 +87,7 @@ export default function Layout() {
                   </button>
                 </>
               ) : (
-                <NavLink className="btn btn-sm btn-light" to="/login">
+                <NavLink className="btn btn-sm btn-entrar" to="/login">
                   Entrar
                 </NavLink>
               )}
@@ -97,9 +100,11 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="rodape py-3">
-        <div className="container small text-center">
-          RetroGames · jogos clássicos para colecionadores
+      <footer className="rodape">
+        <div className="rodape-chao" aria-hidden="true" />
+        <div className="container py-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <PixelTexto texto="RetroGames" escala={2} cor="#fff7e0" sombra="#6f2dbd" />
+          <p className="small mb-0">Jogos clássicos para colecionadores · projeto acadêmico</p>
         </div>
       </footer>
     </div>

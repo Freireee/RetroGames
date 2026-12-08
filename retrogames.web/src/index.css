@@ -1,96 +1,190 @@
-/* Ajustes visuais complementares ao Bootstrap: a identidade retrô do RetroGames. */
+/* Identidade visual do RetroGames: "a prateleira da locadora".
+   Menu, vitrine e rodapé escuros, como uma sala de jogos; o conteúdo em fundo claro,
+   fácil de ler em qualquer tela (inclusive projetor). Os jogos são cartuchos na cor da
+   plataforma, e as capas são pixel-art desenhada em código (sem imagens externas).
+   Cores: roxo (ação principal), magenta (destaque), ciano (foco), amarelo (preço). */
 :root {
-  --retro-roxo: #2b1055;
-  --retro-roxo-escuro: #1a0933;
-  --retro-magenta: #e0218a;
-  --retro-ciano: #00c2d1;
+  --tinta: #16131f;
+  --tinta-2: #231e31;
+  --papel: #f4f2f8;
+  --branco: #fffdf8;
+  --borda: #e3deef;
+  --texto: #1d1a26;
+  --texto-suave: #5d5870;
+  --roxo: #6f2dbd;
+  --roxo-escuro: #4b1a87;
+  --magenta: #e0218a;
+  --ciano: #00c2d1;
+  --amarelo: #ffd23f;
+  --verde: #2d7a3e;
+  --vermelho: #c81e3a;
+
+  --bs-body-font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --bs-body-bg: var(--papel);
+  --bs-body-color: var(--texto);
+  --bs-heading-color: inherit;
   --bs-primary: #6f2dbd;
   --bs-primary-rgb: 111, 45, 189;
   --bs-link-color: #6f2dbd;
+  --bs-link-color-rgb: 111, 45, 189;
   --bs-link-hover-color: #e0218a;
+  --bs-border-radius: 0.6rem;
 }
 
 body {
-  background-color: #f6f3fb;
+  background-color: var(--papel);
 }
 
+/* Pixel-art sempre nítida, sem borrar ao ampliar. */
+.pixel {
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+  flex: none;
+}
+
+.btn .pixel {
+  vertical-align: -4px;
+  margin-right: 0.3rem;
+}
+
+/* ---------- Títulos das páginas ---------- */
 .marca {
-  font-family: 'Courier New', Courier, monospace;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.01em;
 }
 
+.marca::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 0.4rem;
+  background: repeating-linear-gradient(90deg, var(--magenta) 0 12px, var(--amarelo) 12px 24px, var(--ciano) 24px 36px);
+}
+
+.cabecalho-pagina {
+  margin-bottom: 1.25rem;
+}
+
+/* ---------- Menu ---------- */
 .navbar-retro {
-  background: linear-gradient(90deg, var(--retro-roxo-escuro), var(--retro-roxo));
-  border-bottom: 3px solid var(--retro-magenta);
+  background-color: var(--tinta);
+  border-bottom: 3px solid var(--magenta);
 }
 
-.navbar-retro .marca {
+.marca-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-retro .nav-link {
+  color: #e9e5f5;
+  font-weight: 700;
+}
+
+.navbar-retro .nav-link:hover {
   color: #fff;
-  text-shadow: 2px 2px 0 var(--retro-magenta);
 }
 
 .navbar-retro .nav-link.active {
-  color: var(--retro-ciano);
+  color: var(--amarelo);
+}
+
+.navbar-retro .navbar-text {
+  color: #cfc9de;
+}
+
+.botao-carrinho,
+.btn-entrar {
+  font-weight: 800;
+  border: 0;
+}
+
+.botao-carrinho {
+  background-color: #fff7e0;
+  color: var(--tinta);
+  box-shadow: 0 3px 0 #b9a76a;
+}
+
+.btn-entrar {
+  background-color: var(--amarelo);
+  color: var(--tinta);
+  box-shadow: 0 3px 0 #b08a00;
+}
+
+.botao-carrinho:hover,
+.btn-entrar:hover {
+  background-color: #fff;
+  color: var(--tinta);
+}
+
+.contador-carrinho {
+  background-color: var(--magenta);
+  animation: contador-pula 0.35s ease-out;
+}
+
+@keyframes contador-pula {
+  0% { transform: translate(-50%, -50%) scale(0.6); }
+  60% { transform: translate(-50%, -50%) scale(1.35); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ---------- Botões (estilo "botão de fliperama": sombra embaixo, afunda ao clicar) ---------- */
+.btn {
+  font-weight: 700;
+  border-radius: 0.6rem;
+}
+
+.btn-lg {
+  padding: 0.7rem 1.4rem;
 }
 
 .btn-primary {
-  --bs-btn-bg: #6f2dbd;
-  --bs-btn-border-color: #6f2dbd;
+  --bs-btn-bg: var(--roxo);
+  --bs-btn-border-color: var(--roxo);
   --bs-btn-hover-bg: #5a1fa3;
   --bs-btn-hover-border-color: #5a1fa3;
-  --bs-btn-active-bg: #4b1a87;
+  --bs-btn-active-bg: var(--roxo-escuro);
+  --bs-btn-active-border-color: var(--roxo-escuro);
+  --bs-btn-disabled-bg: #9a7bc9;
+  --bs-btn-disabled-border-color: #9a7bc9;
+  box-shadow: 0 4px 0 var(--roxo-escuro);
 }
 
-.rodape {
-  background-color: var(--retro-roxo-escuro);
-  color: #cfc4e6;
-}
-
-.card-jogo {
-  border: 2px solid transparent;
-  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.card-jogo:hover,
-.card-jogo:focus-within {
-  transform: translateY(-3px);
-  border-color: var(--retro-magenta);
-  box-shadow: 4px 4px 0 var(--retro-roxo);
-}
-
-.plataforma-badge {
-  background-color: var(--retro-ciano);
-  color: var(--retro-roxo-escuro);
-}
-
-.preco {
-  color: var(--retro-roxo);
-  font-size: 1.1rem;
-}
-
-/* ---------- Componentes do Bootstrap na cor do RetroGames ---------- */
-.pagination {
-  --bs-pagination-color: #6f2dbd;
-  --bs-pagination-hover-color: #e0218a;
-  --bs-pagination-focus-color: #6f2dbd;
-  --bs-pagination-active-bg: #6f2dbd;
-  --bs-pagination-active-border-color: #6f2dbd;
+.btn-primary:active,
+.btn-claro:active,
+.botao-carrinho:active,
+.btn-entrar:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--roxo-escuro);
 }
 
 .btn-outline-primary {
-  --bs-btn-color: #6f2dbd;
-  --bs-btn-border-color: #6f2dbd;
-  --bs-btn-hover-bg: #6f2dbd;
-  --bs-btn-hover-border-color: #6f2dbd;
+  --bs-btn-color: var(--roxo);
+  --bs-btn-border-color: var(--roxo);
+  --bs-btn-hover-bg: var(--roxo);
+  --bs-btn-hover-border-color: var(--roxo);
   --bs-btn-active-bg: #5a1fa3;
   --bs-btn-active-border-color: #5a1fa3;
+  border-width: 2px;
+}
+
+.btn-claro {
+  background-color: #fff7e0;
+  color: var(--tinta);
+  border: 0;
+  box-shadow: 0 4px 0 #b9a76a;
+}
+
+.btn-claro:hover {
+  background-color: #fff;
+  color: var(--tinta);
 }
 
 .text-primary,
 .spinner-border.text-primary {
-  color: #6f2dbd !important;
+  color: var(--roxo) !important;
 }
 
 /* Foco visível ao navegar pelo teclado (acessibilidade). */
@@ -100,72 +194,463 @@ button:focus-visible,
 .form-control:focus,
 .form-select:focus,
 .form-check-input:focus {
-  outline: 3px solid var(--retro-ciano);
+  outline: 3px solid var(--ciano);
   outline-offset: 2px;
   box-shadow: none;
 }
 
-/* ---------- Vitrine do catálogo ---------- */
-.vitrine {
-  background:
-    linear-gradient(120deg, rgba(43, 16, 85, 0.95), rgba(111, 45, 189, 0.9)),
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.04) 3px 4px);
-  color: #fff;
+/* ---------- Formulários e cartões do Bootstrap ---------- */
+.form-control,
+.form-select {
+  border: 2px solid var(--borda);
+  border-radius: 0.6rem;
+  min-height: 44px;
+}
+
+.form-label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.card {
+  --bs-card-bg: var(--branco);
+  border: 2px solid var(--borda);
   border-radius: 1rem;
-  border-bottom: 4px solid var(--retro-magenta);
-  padding: 2rem 1.5rem;
 }
 
-.vitrine h1 {
-  font-size: clamp(1.6rem, 4vw, 2.4rem);
-  text-shadow: 3px 3px 0 var(--retro-magenta);
+.table {
+  --bs-table-bg: transparent;
 }
 
-/* ---------- Capa desenhada dos jogos ---------- */
-.capa-jogo {
+.pagination {
+  --bs-pagination-color: var(--roxo);
+  --bs-pagination-hover-color: var(--magenta);
+  --bs-pagination-focus-color: var(--roxo);
+  --bs-pagination-active-bg: var(--roxo);
+  --bs-pagination-active-border-color: var(--roxo);
+}
+
+/* ---------- Vitrine (primeira tela do catálogo) ---------- */
+.vitrine {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border-radius: 1.5rem;
+  color: #fff;
+  background-color: var(--tinta);
+  background-image:
+    radial-gradient(circle at 78% 45%, rgba(0, 194, 209, 0.22), transparent 55%),
+    radial-gradient(circle at 10% 100%, rgba(224, 33, 138, 0.2), transparent 50%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 24px);
+  box-shadow: 0 8px 0 var(--tinta-2);
+}
+
+.vitrine-titulo {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.vitrine-subtitulo {
+  font-size: 1.1rem;
+  color: #d6d0e6;
+  max-width: 34rem;
+  margin-bottom: 1.5rem;
+}
+
+.vitrine-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.vitrine-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #d6d0e6;
+}
+
+.vitrine-numeros strong {
+  color: var(--amarelo);
+  font-size: 1.4rem;
+  margin-right: 0.25rem;
+}
+
+.vitrine-arte {
+  display: flex;
+  justify-content: center;
+}
+
+.tela-crt {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45));
+}
+
+.crt-pisca {
+  animation: pisca 1.1s steps(1) infinite;
+}
+
+.crt-pulo {
+  animation: pulo 1.6s ease-in-out infinite;
+}
+
+.crt-led {
+  animation: pisca 2.4s steps(1) infinite;
+}
+
+@keyframes pisca {
+  50% { opacity: 0; }
+}
+
+@keyframes pulo {
+  0%, 100% { transform: translate(206px, 170px) scale(2); }
+  50% { transform: translate(206px, 152px) scale(2); }
+}
+
+/* ---------- Como comprar ---------- */
+.como-comprar {
+  margin: 1.75rem 0;
+}
+
+.passos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.passo {
   position: relative;
-  height: 120px;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  background: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 1rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+}
+
+.passo-numero {
+  position: absolute;
+  top: -0.7rem;
+  left: -0.5rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.4rem;
+  background: var(--magenta);
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #8f1257;
+}
+
+.passo-titulo {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.passo-texto {
+  margin: 0.15rem 0 0;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* ---------- Filtros ---------- */
+.painel-filtros {
+  background: var(--branco);
+  border: 2px solid var(--borda);
+  border-radius: 1rem;
+  padding: 0.75rem 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+  box-shadow: 0 4px 0 var(--borda);
+  scroll-margin-top: 5.5rem;
+}
+
+.contagem-resultados {
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+/* ---------- Cartucho (cartão do jogo) ---------- */
+.cartucho {
+  --cor-cartucho: var(--roxo);
+  position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
+  padding: 0 0.6rem 0.65rem;
+  border-radius: 0.9rem 0.9rem 0.6rem 0.6rem;
+  background-color: var(--cor-cartucho);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2), 0 6px 0 rgba(22, 19, 31, 0.15);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.cartucho:hover,
+.cartucho:focus-within {
+  transform: translateY(-6px) rotate(-0.6deg);
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.2), 0 14px 0 rgba(22, 19, 31, 0.12);
+}
+
+.cartucho:focus-within {
+  outline: 3px solid var(--ciano);
+  outline-offset: 3px;
+}
+
+.cartucho-topo {
+  height: 1.4rem;
+  margin: 0 0.4rem 0.45rem;
+  border-bottom: 3px solid rgba(0, 0, 0, 0.22);
+  background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 4px, transparent 4px 10px);
+}
+
+.cartucho-rotulo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: var(--branco);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.12);
+}
+
+.rotulo-texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.65rem 0.75rem 0.75rem;
+}
+
+.plataforma-badge {
+  align-self: flex-start;
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--cor-cartucho, var(--roxo));
   color: #fff;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.08) 3px 4px),
-    linear-gradient(135deg, var(--cor-capa), var(--retro-roxo-escuro));
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.5;
 }
 
-.capa-jogo-grande {
-  height: 100%;
-  min-height: 220px;
-  border-radius: 0;
+.cartucho-nome {
+  margin: 0.35rem 0 0.1rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.capa-icone {
-  font-size: 2.25rem;
-  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.35));
+.cartucho-meta,
+.cartucho-generos {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--texto-suave);
 }
 
-.capa-jogo-grande .capa-icone {
-  font-size: 4rem;
+.cartucho-base {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
 }
 
-.capa-plataforma {
-  font-family: 'Courier New', Courier, monospace;
-  font-weight: 700;
+.etiqueta-preco {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
+  background-color: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 900;
+  white-space: nowrap;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+  transform: rotate(-2deg);
+}
+
+.cartucho-link {
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--tinta);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cartucho-link:hover {
+  color: var(--amarelo);
+}
+
+.selo {
+  position: absolute;
+  z-index: 2;
+  top: 2.6rem;
+  right: -0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
   font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  font-weight: 900;
   text-transform: uppercase;
-  text-align: center;
-  padding: 0 0.5rem;
+  pointer-events: none;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+.selo-esgotado {
+  background-color: var(--vermelho);
+  color: #fff;
+  transform: rotate(8deg);
+}
+
+.selo-ultimas {
+  background-color: var(--amarelo);
+  color: var(--tinta);
+  transform: rotate(6deg);
+}
+
+.cartucho-esgotado .capa-jogo {
+  filter: grayscale(0.85);
+}
+
+/* ---------- Capas em pixel-art ---------- */
+.capa-jogo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 32 / 20;
+}
+
+.capa-mini {
+  width: 76px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Detalhe do jogo ---------- */
+.detalhe-jogo {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.25rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 2px solid var(--borda);
+  border-radius: 1.25rem;
+  background-color: var(--branco);
+  box-shadow: 0 6px 0 var(--borda);
+}
+
+.cartucho-grande {
+  padding: 0 1rem 1rem;
+}
+
+.cartucho-grande .cartucho-topo {
+  height: 2.2rem;
+}
+
+.cartucho-grande:hover {
+  transform: none;
+}
+
+.detalhe-nome {
+  margin: 0.6rem 0 1rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lista-fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.lista-fichas li {
+  padding: 0.4rem 0.8rem;
+  border: 2px solid var(--borda);
+  border-radius: 0.6rem;
+  background-color: var(--papel);
+  font-weight: 700;
+}
+
+.lista-fichas li span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--texto-suave);
+}
+
+.detalhe-descricao {
+  font-size: 1.05rem;
+  color: #3c3750;
+}
+
+.detalhe-compra {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--borda);
+}
+
+.etiqueta-grande {
+  font-size: 1.8rem;
+  padding: 0.3rem 1rem;
+}
+
+.estoque {
+  font-weight: 700;
+  color: var(--verde);
+}
+
+.estoque-baixo {
+  color: #a35f00;
+}
+
+.estoque-zero {
+  color: var(--vermelho);
+}
+
+.aviso-adicionado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 2px solid #9bd7a8;
+  border-radius: 0.6rem;
+  background-color: #e8f7ec;
+  color: #1e6b31;
+  font-weight: 700;
 }
 
 /* ---------- Carrinho ---------- */
-.contador-carrinho {
-  background-color: var(--retro-magenta);
+.lista-carrinho .list-group-item {
+  border-width: 2px;
+  border-color: var(--borda);
 }
 
 .quantidade {
@@ -173,25 +658,121 @@ button:focus-visible,
 }
 
 .quantidade .input-group-text {
-  min-width: 2.5rem;
+  min-width: 2.75rem;
+  font-weight: 800;
 }
 
 .quantidade .btn {
-  min-width: 2.25rem; /* área de toque confortável */
+  min-width: 2.5rem; /* área de toque confortável */
 }
 
 .subtotal {
   min-width: 6.5rem;
+  color: var(--roxo);
+}
+
+.preco {
+  color: var(--roxo);
 }
 
 .resumo-pedido {
-  border: 2px solid var(--retro-roxo);
-  box-shadow: 4px 4px 0 var(--retro-magenta);
+  border: 2px solid var(--roxo);
+  box-shadow: 6px 6px 0 var(--magenta);
 }
 
 @media (min-width: 992px) {
   .resumo-pedido {
     position: sticky;
-    top: 5rem;
+    top: 5.5rem;
+  }
+}
+
+/* ---------- Meus pedidos ---------- */
+.pedido {
+  overflow: hidden;
+}
+
+.pedido .card-header {
+  background-color: var(--branco);
+}
+
+.pedido-novo {
+  border-color: #3fbf5f;
+  box-shadow: 0 0 0 4px rgba(63, 191, 95, 0.2);
+}
+
+.aviso-compra {
+  border-width: 2px;
+  font-weight: 700;
+}
+
+/* ---------- Login e cadastro ---------- */
+.acesso {
+  padding-top: 2vh;
+}
+
+.acesso .card {
+  overflow: hidden;
+  box-shadow: 0 6px 0 var(--borda);
+}
+
+.acesso-topo {
+  display: flex;
+  justify-content: center;
+  padding: 1.4rem 1rem;
+  background-color: var(--tinta);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 16px);
+}
+
+/* ---------- Página não encontrada ---------- */
+.fim-de-jogo {
+  padding: 8vh 0;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  margin-top: 3rem;
+  background-color: var(--tinta);
+  color: #cfc9de;
+}
+
+.rodape-chao {
+  height: 18px;
+  background:
+    linear-gradient(#3fbf5f 0 5px, transparent 5px),
+    repeating-linear-gradient(90deg, #a0622d 0 30px, #5e3517 30px 32px);
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 767.98px) {
+  .vitrine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tela-crt {
+    max-width: 320px;
+  }
+
+  .detalhe-jogo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Quem pede menos movimento no sistema não vê animações. */
+@media (prefers-reduced-motion: reduce) {
+  .crt-pisca,
+  .crt-pulo,
+  .crt-led,
+  .contador-carrinho {
+    animation: none;
+  }
+
+  .cartucho,
+  .cartucho:hover,
+  .cartucho:focus-within {
+    transition: none;
+    transform: none;
   }
 }

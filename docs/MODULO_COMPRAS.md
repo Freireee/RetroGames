@@ -67,13 +67,15 @@ da transação e o banco desfaz pedido e itens.
 
 | Heurística | Onde |
 | --- | --- |
-| 1. Visibilidade do status | Contador no botão Carrinho; "Finalizando..." com o botão desabilitado; "Adicionado!" no detalhe |
+| 1. Visibilidade do status | Contador no botão Carrinho, que "pula" a cada item; "Finalizando..." com o botão desabilitado; "Adicionado!" no detalhe; selos "Últimas unidades" e "Última unidade!" |
 | 2. Correspondência com o mundo real | Preço em R$, data dd/mm/aaaa, "Esgotado", situação "Pendente" |
-| 3. Controle e liberdade | Remover item, "Continuar comprando", "Voltar ao catálogo" |
-| 4. Consistência e padrões | Botão principal sempre roxo; Remover/Excluir sempre em vermelho |
+| 3. Controle e liberdade | Remover item, "Continuar comprando", "Voltar ao catálogo", "Continuar no catálogo" na tela Game Over (404) |
+| 4. Consistência e padrões | Botão principal sempre roxo; Remover/Excluir sempre em vermelho; preço sempre na etiqueta amarela; cada plataforma sempre com a mesma cor |
 | 5. Prevenção de erros | Quantidade limitada a 1–10 e ao estoque; jogo esgotado não entra no carrinho |
-| 6. Reconhecer em vez de lembrar | Resumo do pedido ao lado do botão Finalizar |
+| 6. Reconhecer em vez de lembrar | Listas de plataformas e gêneros nos filtros, com rótulos visíveis; resumo do pedido ao lado do botão Finalizar |
 | 7. Flexibilidade e eficiência | Filtros na URL (link compartilhável); Enter envia a busca |
-| 8. Estética e design minimalista | Cartão do jogo só com capa, nome, plataforma, preço e um botão |
+| 8. Estética e design minimalista | Cartucho do jogo só com capa, nome, plataforma, preço e um botão |
 | 9. Diagnosticar e corrigir erros | Erros embaixo de cada campo no cadastro; "Estoque insuficiente." mantendo o carrinho |
-| 10. Ajuda e documentação | Regra da senha no cadastro; carrinho vazio indica o próximo passo |
+| 10. Ajuda e documentação | "Como comprar" em 3 passos na vitrine; regra da senha no cadastro; carrinho vazio indica o próximo passo |
+
+**Identidade visual:** cada jogo é um cartucho na cor da sua plataforma, com uma capa em pixel-art escolhida pelo gênero (desenhada em código, sem imagens externas); a vitrine mostra uma TV de tubo com a tela de título da loja. Tudo é CSS e SVG, sem pacotes novos.

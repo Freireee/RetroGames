@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { generoApi, jogoApi, plataformaApi } from '../../api/servicos'
 import { obterMensagemErro } from '../../api/erros'
 import CardJogo from '../../components/CardJogo'
+import ComoComprar from '../../components/ComoComprar'
+import TelaCrt from '../../components/TelaCrt'
+import { useAutenticacao } from '../../hooks/useAutenticacao'
 import Paginacao from '../../components/Paginacao'
 import { Carregando, EstadoVazio, MensagemErro } from '../../components/MensagensEstado'
 
@@ -24,6 +27,12 @@ export default function Catalogo() {
   const [carregando, setCarregando] = useState(true)
   const [erro, setErro] = useState('')
   const [tentativa, setTentativa] = useState(0)
+  const { estaAutenticado } = useAutenticacao()
+
+  // A vitrine grande só aparece na primeira página, sem filtros: depois de buscar,
+  // os resultados aparecem logo no topo.
+  const temFiltro = Boolean(busca || idPlataforma || idGenero)
+  const mostrarVitrine = !temFiltro && pagina === 1
 
   // Listas dos filtros: carregam uma vez só.
   useEffect(() => {
@@ -79,6 +88,10 @@ export default function Catalogo() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function irParaOCatalogo() {
+    document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   function buscar(evento) {
     evento.preventDefault()
     alterarFiltro('busca', textoBusca.trim())
@@ -86,20 +99,53 @@ export default function Catalogo() {
 
   return (
     <>
-      <section className="vitrine mb-4">
-        <h1 className="marca mb-2">Catálogo</h1>
-        <p className="mb-0">Clássicos de 8, 16 e 32 bits, testados e prontos para a sua coleção.</p>
-      </section>
+      {mostrarVitrine ? (
+        <>
+          <section className="vitrine">
+            <div className="vitrine-texto">
+              <h1 className="vitrine-titulo">Sopre o cartucho: os clássicos estão de volta.</h1>
+              <p className="vitrine-subtitulo">
+                Jogos de 8, 16 e 32 bits, testados e prontos para a sua coleção. Escolha, monte o carrinho e
+                acompanhe o pedido.
+              </p>
+              <div className="vitrine-acoes">
+                <button type="button" className="btn btn-primary btn-lg" onClick={irParaOCatalogo}>
+                  Ver o catálogo
+                </button>
+                {estaAutenticado ? (
+                  <Link className="btn btn-claro btn-lg" to="/meus-pedidos">Meus pedidos</Link>
+                ) : (
+                  <Link className="btn btn-claro btn-lg" to="/cadastro">Criar conta</Link>
+                )}
+              </div>
+              <ul className="vitrine-numeros">
+                {resultado && <li><strong>{resultado.totalItens}</strong> jogos</li>}
+                {plataformas.length > 0 && <li><strong>{plataformas.length}</strong> plataformas</li>}
+                {generos.length > 0 && <li><strong>{generos.length}</strong> gêneros</li>}
+              </ul>
+            </div>
+            <div className="vitrine-arte">
+              <TelaCrt />
+            </div>
+          </section>
+          <ComoComprar />
+        </>
+      ) : (
+        <header className="cabecalho-pagina">
+          <h1 className="marca mb-1">Catálogo</h1>
+          <p className="mb-0 text-body-secondary">Clássicos de 8, 16 e 32 bits, testados e prontos para a sua coleção.</p>
+        </header>
+      )}
 
-      <form className="row g-2 mb-4" onSubmit={buscar} role="search">
+      <form id="catalogo" className="painel-filtros row g-2 align-items-end" onSubmit={buscar} role="search">
         <div className="col-12 col-md-5">
-          <label htmlFor="busca" className="visually-hidden">Buscar por nome</label>
+          <label htmlFor="busca" className="form-label">Buscar jogo</label>
           <div className="input-group">
             <input
               id="busca"
               type="search"
               className="form-control"
-              placeholder="Buscar por nome..."
+              placeholder="Ex.: Mario, Sonic, Zelda..."
               value={textoBusca}
               onChange={(evento) => setTextoBusca(evento.target.value)}
             />
@@ -107,7 +153,7 @@ export default function Catalogo() {
           </div>
         </div>
         <div className="col-6 col-md-3 col-lg-3">
-          <label htmlFor="filtroPlataforma" className="visually-hidden">Plataforma</label>
+          <label htmlFor="filtroPlataforma" className="form-label">Plataforma</label>
           <select
             id="filtroPlataforma"
             className="form-select"
@@ -121,7 +167,7 @@ export default function Catalogo() {
           </select>
         </div>
         <div className="col-6 col-md-3 col-lg-3">
-          <label htmlFor="filtroGenero" className="visually-hidden">Gênero</label>
+          <label htmlFor="filtroGenero" className="form-label">Gênero</label>
           <select
             id="filtroGenero"
             className="form-select"
@@ -134,7 +180,7 @@ export default function Catalogo() {
             ))}
           </select>
         </div>
-        {(busca || idPlataforma || idGenero) && (
+        {temFiltro && (
           <div className="col-12 col-lg-1 d-grid">
             <button type="button" className="btn btn-link" onClick={() => setParametros({})}>
               Limpar
@@ -157,8 +203,8 @@ export default function Catalogo() {
 
       {!carregando && !erro && resultado?.itens.length > 0 && (
         <>
-          <p className="small text-body-secondary">{resultado.totalItens} jogo(s) encontrado(s)</p>
-          <div className="row g-3">
+          <p className="contagem-resultados">{resultado.totalItens} jogo(s) encontrado(s)</p>
+          <div className="row g-4">
             {resultado.itens.map((jogo) => (
               <div key={jogo.id} className="col-12 col-sm-6 col-md-4 col-lg-3">
                 <CardJogo jogo={jogo} />
