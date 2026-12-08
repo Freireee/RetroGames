@@ -776,3 +776,16 @@ button:focus-visible,
     transform: none;
   }
 }
+
+/* Botões do menu na página em que você está (NavLink ativo): mantêm as cores,
+   e o carrinho ganha um sublinhado magenta, mostrando "você está aqui". */
+.botao-carrinho.active {
+  background-color: #fff;
+  color: var(--tinta);
+  box-shadow: 0 3px 0 var(--magenta);
+}
+
+.btn-entrar.active {
+  background-color: var(--amarelo);
+  color: var(--tinta);
+}
